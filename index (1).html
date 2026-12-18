@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>오버워치 내전 밸런서</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>오버워치 내전 밸런서</h1>
+    <p class="sub">5v5 · 탱커 1 / 딜러 2 / 힐러 2 · 포지션별 티어로 팀 밸런스를 맞춰줍니다</p>
+  </header>
+
+  <main>
+    <!-- 1. 선수 등록 -->
+    <section class="card">
+      <h2>1. 선수 등록</h2>
+      <form id="playerForm" autocomplete="off">
+        <input id="name" type="text" maxlength="20" placeholder="닉네임" required>
+        <div id="roleInputs" class="role-inputs"></div>
+        <p class="hint">플레이하는 포지션만 티어를 선택하세요. “플레이 안 함”인 포지션에는 배정되지 않습니다.</p>
+        <div class="row">
+          <button type="submit" id="saveBtn" class="primary">추가</button>
+          <button type="button" id="cancelBtn" hidden>수정 취소</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 2. 참가자 선택 -->
+    <section class="card">
+      <div class="head">
+        <h2>2. 참가자 선택 <span id="selCount" class="count">0 / 10</span></h2>
+        <div class="row small">
+          <button id="sampleBtn" type="button">예시 10명</button>
+          <button id="exportBtn" type="button">내보내기</button>
+          <button id="importBtn" type="button">불러오기</button>
+          <button id="clearBtn" type="button" class="danger">전체 삭제</button>
+          <input id="importFile" type="file" accept="application/json" hidden>
+        </div>
+      </div>
+      <div id="roster" class="roster"></div>
+      <div class="row">
+        <button id="balanceBtn" class="primary big" disabled>밸런스 짜기</button>
+        <span id="msg" class="msg"></span>
+      </div>
+    </section>
+
+    <!-- 3. 결과 -->
+    <section class="card" id="resultCard" hidden>
+      <div class="head">
+        <h2>3. 결과</h2>
+        <div class="row small">
+          <div id="tabs" class="tabs"></div>
+          <button id="rerollBtn" type="button">다시 섞기</button>
+          <button id="copyBtn" type="button">텍스트 복사</button>
+        </div>
+      </div>
+      <div id="summary" class="summary"></div>
+      <div id="teams" class="teams"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>데이터는 이 브라우저(localStorage)에만 저장됩니다. 다른 기기와 공유하려면 “내보내기 / 불러오기”를 사용하세요.</p>
+  </footer>
+
+  <script src="balance.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

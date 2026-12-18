@@ -1,0 +1,108 @@
+:root {
+  --bg: #0e1116;
+  --card: #171c24;
+  --card2: #1e2430;
+  --line: #2b3342;
+  --text: #e8ecf3;
+  --muted: #8b95a7;
+  --accent: #f99e1a;
+  --accent2: #218ffe;
+  --danger: #e5484d;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  line-height: 1.5;
+}
+header { text-align: center; padding: 32px 16px 8px; }
+h1 { margin: 0; font-size: 28px; letter-spacing: -0.5px; color: var(--accent); }
+h2 { margin: 0 0 12px; font-size: 18px; }
+.sub { color: var(--muted); margin: 6px 0 0; }
+main { max-width: 960px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+footer { text-align: center; color: var(--muted); font-size: 13px; padding: 16px 16px 40px; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.row.small { margin-top: 0; }
+.hint { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+.count { color: var(--accent); font-size: 15px; margin-left: 6px; }
+.msg { color: var(--danger); font-size: 14px; }
+
+input[type="text"], select {
+  background: var(--card2); color: var(--text);
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 10px; font-size: 14px;
+}
+input[type="text"] { width: 100%; max-width: 280px; }
+select:disabled { opacity: .4; }
+
+button {
+  background: var(--card2); color: var(--text);
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 14px; font-size: 14px; cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .4; cursor: not-allowed; }
+button.primary { background: var(--accent); color: #1a1205; border-color: var(--accent); font-weight: 700; }
+button.big { padding: 12px 28px; font-size: 16px; }
+button.danger:hover:not(:disabled) { border-color: var(--danger); color: var(--danger); }
+
+/* 선수 등록 폼 */
+.role-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 12px; }
+.role-box { background: var(--card2); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.role-box label { display: block; font-weight: 600; margin-bottom: 6px; }
+.role-box .sels { display: flex; gap: 6px; }
+.role-box select { flex: 1; min-width: 0; }
+.role-box select.div { flex: 0 0 64px; }
+
+/* 로스터 */
+.roster { display: grid; gap: 6px; }
+.empty { color: var(--muted); padding: 18px 0; text-align: center; }
+.player {
+  display: grid; grid-template-columns: 28px 130px 1fr auto; gap: 10px; align-items: center;
+  background: var(--card2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px;
+}
+.player.checked { border-color: var(--accent); }
+.player .nm { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.player input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.player .acts { display: flex; gap: 6px; }
+.player .acts button { padding: 4px 10px; font-size: 13px; }
+
+.chip { display: inline-flex; gap: 4px; align-items: center; font-size: 12.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.chip.off { color: var(--muted); border-color: var(--line); }
+.t0 { color: #d99a63; border-color: #d99a63; }
+.t1 { color: #c6ced9; border-color: #c6ced9; }
+.t2 { color: #f0c04d; border-color: #f0c04d; }
+.t3 { color: #6fdcd3; border-color: #6fdcd3; }
+.t4 { color: #4fd68a; border-color: #4fd68a; }
+.t5 { color: #7db5ff; border-color: #7db5ff; }
+.t6 { color: #cf9bff; border-color: #cf9bff; }
+.t7 { color: #ff9ccb; border-color: #ff9ccb; }
+.t8 { color: #ff7a5c; border-color: #ff7a5c; }
+
+/* 결과 */
+.tabs { display: flex; gap: 4px; }
+.tabs button { padding: 6px 12px; }
+.tabs button.active { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+.summary { margin: 14px 0; padding: 10px 14px; background: var(--card2); border-radius: 10px; font-size: 14px; color: var(--muted); }
+.summary b { color: var(--text); }
+.teams { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.team { background: var(--card2); border-radius: 10px; padding: 14px; border-top: 4px solid; }
+.team.a { border-color: var(--accent2); }
+.team.b { border-color: var(--danger); }
+.team h3 { margin: 0 0 10px; display: flex; justify-content: space-between; font-size: 16px; }
+.team h3 span { color: var(--muted); font-size: 13px; font-weight: 400; }
+.slot { display: grid; grid-template-columns: 50px 1fr auto; gap: 8px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); }
+.slot .role { color: var(--muted); font-size: 13px; }
+.slot .who { font-weight: 700; }
+
+@media (max-width: 640px) {
+  .teams { grid-template-columns: 1fr; }
+  .player { grid-template-columns: 28px 1fr auto; }
+  .player .badges { grid-column: 1 / -1; order: 4; }
+}
